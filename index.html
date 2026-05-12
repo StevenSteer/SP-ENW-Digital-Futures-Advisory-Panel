@@ -1,0 +1,1233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>DSAP December 2025 – SP ENW Digital Strategy Action Plan</title>
+  <style>
+    :root {
+      --bg: #f0f4f8;
+      --card: #ffffff;
+      --primary: #1a3a5c;
+      --accent: #0072ce;
+      --complete: #16a34a;
+      --complete-bg: #dcfce7;
+      --ongoing: #d97706;
+      --ongoing-bg: #fef3c7;
+      --ontrack: #0284c7;
+      --ontrack-bg: #e0f2fe;
+      --new: #7c3aed;
+      --new-bg: #ede9fe;
+      --automate: #0e7490;
+      --automate-bg: #cffafe;
+      --innovate: #be185d;
+      --innovate-bg: #fce7f3;
+      --protect: #b45309;
+      --protect-bg: #fef9c3;
+      --border: #e2e8f0;
+      --text: #1e293b;
+      --muted: #64748b;
+      --radius: 10px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1a3a5c 0%, #0072ce 100%);
+      color: white;
+      padding: 28px 40px 24px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    header h1 { font-size: 1.6rem; font-weight: 700; letter-spacing: -0.02em; }
+    header p  { font-size: 0.85rem; opacity: 0.8; margin-top: 4px; }
+
+    .stats-bar {
+      display: flex; gap: 12px; flex-wrap: wrap;
+    }
+    .stat-chip {
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.25);
+      border-radius: 20px;
+      padding: 4px 14px;
+      font-size: 0.78rem;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .stat-chip strong { font-size: 1rem; font-weight: 700; }
+
+    .dataset-toggle {
+      display: flex;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.25);
+      border-radius: 20px;
+      overflow: hidden;
+      flex-shrink: 0;
+      align-self: center;
+    }
+    .ds-btn {
+      padding: 5px 16px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      color: rgba(255,255,255,0.7);
+      transition: background 0.15s, color 0.15s;
+    }
+    .ds-btn.active {
+      background: rgba(255,255,255,0.25);
+      color: white;
+    }
+
+    .controls {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 40px;
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+
+    .search-wrap {
+      position: relative; flex: 1 1 200px;
+    }
+    .search-wrap svg {
+      position: absolute; left: 10px; top: 50%; transform: translateY(-50%);
+      color: var(--muted);
+    }
+    input[type="search"] {
+      width: 100%; padding: 8px 12px 8px 34px;
+      border: 1px solid var(--border); border-radius: var(--radius);
+      font-size: 0.875rem; outline: none;
+      transition: border-color 0.2s;
+    }
+    input[type="search"]:focus { border-color: var(--accent); }
+
+    select {
+      padding: 8px 12px; border: 1px solid var(--border);
+      border-radius: var(--radius); font-size: 0.875rem;
+      background: white; outline: none; cursor: pointer;
+      transition: border-color 0.2s;
+    }
+    select:focus { border-color: var(--accent); }
+
+    .count-label { font-size: 0.8rem; color: var(--muted); white-space: nowrap; margin-left: auto; }
+
+    main { padding: 28px 40px; }
+
+    .section-group { margin-bottom: 40px; }
+    .section-header {
+      display: flex; align-items: center; gap: 10px;
+      margin-bottom: 16px;
+    }
+    .section-pill {
+      background: var(--primary);
+      color: white;
+      border-radius: 20px;
+      padding: 3px 14px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .section-title { font-size: 1rem; font-weight: 600; color: var(--muted); }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      display: flex; flex-direction: column; gap: 10px;
+      transition: box-shadow 0.2s, transform 0.15s;
+    }
+    .card:hover {
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+      transform: translateY(-2px);
+    }
+    .card-accent-bar {
+      height: 4px;
+      border-radius: var(--radius) var(--radius) 0 0;
+      margin: -18px -18px 10px -18px;
+    }
+
+    .card-top {
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 8px;
+    }
+    .card-objective {
+      font-size: 0.95rem; font-weight: 600; line-height: 1.4;
+      flex: 1;
+    }
+
+    .badges { display: flex; gap: 6px; flex-wrap: wrap; }
+
+    .badge {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 3px 10px; border-radius: 20px; font-size: 0.72rem; font-weight: 600;
+      white-space: nowrap;
+    }
+    .badge.status-complete   { color: var(--complete);  background: var(--complete-bg); }
+    .badge.status-ongoing    { color: var(--ongoing);   background: var(--ongoing-bg); }
+    .badge.status-on-track   { color: var(--ontrack);   background: var(--ontrack-bg); }
+    .badge.status-new        { color: var(--new);       background: var(--new-bg); }
+
+    .badge.theme-automate    { color: var(--automate);  background: var(--automate-bg); }
+    .badge.theme-innovate    { color: var(--innovate);  background: var(--innovate-bg); }
+    .badge.theme-protect     { color: var(--protect);   background: var(--protect-bg); }
+
+    .card-divider { border: none; border-top: 1px solid var(--border); }
+
+    .card-row { display: flex; gap: 6px; font-size: 0.8rem; }
+    .card-label { color: var(--muted); min-width: 90px; font-weight: 500; }
+    .card-value { color: var(--text); line-height: 1.45; }
+
+    .progress-wrap { margin-top: 2px; }
+    .progress-bar-bg {
+      background: var(--border); border-radius: 4px; height: 5px; overflow: hidden;
+    }
+    .progress-bar-fill {
+      height: 100%; border-radius: 4px;
+      transition: width 0.5s ease;
+    }
+
+    .update-box {
+      background: #f8fafc;
+      border-left: 3px solid var(--accent);
+      border-radius: 0 6px 6px 0;
+      padding: 8px 10px;
+      font-size: 0.78rem;
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .no-results {
+      grid-column: 1/-1;
+      text-align: center;
+      padding: 60px 20px;
+      color: var(--muted);
+    }
+    .no-results svg { display: block; margin: 0 auto 12px; }
+
+    .hidden { display: none !important; }
+
+    /* ── View toggle ── */
+    .view-toggle {
+      display: flex;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .view-btn {
+      padding: 7px 14px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      color: var(--muted);
+      display: flex; align-items: center; gap: 5px;
+      transition: background 0.15s, color 0.15s;
+    }
+    .view-btn.active {
+      background: var(--primary);
+      color: white;
+    }
+
+    /* ── Timeline ── */
+    #timelineView { padding: 28px 40px; }
+
+    .tl-scroll { overflow-x: auto; padding-bottom: 16px; }
+
+    .tl-table {
+      border-collapse: collapse;
+      min-width: 100%;
+      table-layout: fixed;
+    }
+    .tl-table th {
+      background: var(--primary);
+      color: white;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 8px 12px;
+      text-align: center;
+      border-right: 1px solid rgba(255,255,255,0.15);
+      white-space: nowrap;
+    }
+    .tl-table td.row-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--primary);
+      background: #f8fafc;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      white-space: normal;
+      word-break: break-word;
+      position: sticky;
+      left: 0;
+      z-index: 2;
+      min-width: 200px;
+      max-width: 200px;
+      vertical-align: top;
+      line-height: 1.4;
+    }
+    .tl-table td.tl-cell {
+      border: 1px solid var(--border);
+      padding: 6px 4px;
+      vertical-align: top;
+      min-width: 110px;
+    }
+    .tl-chip {
+      border-radius: 6px;
+      padding: 4px 7px;
+      font-size: 0.68rem;
+      line-height: 1.35;
+      margin-bottom: 3px;
+      cursor: default;
+      border: 1px solid transparent;
+      transition: box-shadow 0.15s;
+    }
+    .tl-chip:hover { box-shadow: 0 2px 8px rgba(0,0,0,0.15); }
+    .tl-chip.status-complete  { background: var(--complete-bg); border-color: #86efac; color: #14532d; }
+    .tl-chip.status-ongoing   { background: var(--ongoing-bg);  border-color: #fcd34d; color: #78350f; }
+    .tl-chip.status-on-track  { background: var(--ontrack-bg);  border-color: #7dd3fc; color: #0c4a6e; }
+    .tl-chip.status-new       { background: var(--new-bg);       border-color: #c4b5fd; color: #3b0764; }
+
+    .tl-today {
+      background: rgba(0,114,206,0.08);
+    }
+
+    .tl-section-row td { background: #e8edf2; font-size: 0.7rem; font-weight: 700;
+      color: var(--primary); padding: 3px 10px; border: 1px solid var(--border); }
+
+    /* ── Modal ── */
+    .modal-overlay {
+      position: fixed; inset: 0;
+      background: rgba(15,23,42,0.45);
+      z-index: 1000;
+      display: flex; align-items: center; justify-content: center;
+      padding: 24px;
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.18s;
+    }
+    .modal-overlay.open {
+      opacity: 1; pointer-events: all;
+    }
+    .modal {
+      background: var(--card);
+      border-radius: 14px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+      padding: 24px;
+      max-width: min(960px, 95vw);
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      display: flex; flex-direction: column; gap: 12px;
+      transform: translateY(12px);
+      transition: transform 0.18s;
+    }
+    .modal-overlay.open .modal {
+      transform: translateY(0);
+    }
+    .modal-history-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .history-panels {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+    }
+    .history-panel {
+      flex: 1 1 0;
+      min-width: 240px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      background: var(--bg);
+      position: relative;
+    }
+    .history-panel.panel-newest {
+      border-color: var(--accent);
+      background: #f0f7ff;
+    }
+    .history-panel-tag {
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+    .history-panel.panel-newest .history-panel-tag {
+      color: var(--accent);
+    }
+    .diff-highlight {
+      background: #fef9c3;
+      border-radius: 3px;
+      padding: 0 2px;
+    }
+
+    /* ── History grid (aligned rows per action) ── */
+    .history-grid {
+      display: grid;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      font-size: 0.8rem;
+    }
+    .history-grid-header {
+      background: var(--primary);
+      color: white;
+      font-size: 0.73rem;
+      font-weight: 700;
+      padding: 8px 12px;
+      text-align: center;
+      border-right: 1px solid rgba(255,255,255,0.15);
+    }
+    .history-grid-header:last-child { border-right: none; }
+    .history-action-label {
+      background: #f8fafc;
+      border-top: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      padding: 10px 12px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--primary);
+      line-height: 1.4;
+      vertical-align: top;
+    }
+    .history-snapshot-cell {
+      border-top: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: white;
+    }
+    .history-snapshot-cell:last-child { border-right: none; }
+    .history-snapshot-cell.hs-newest { background: #f0f7ff; }
+    .history-snapshot-cell.hs-empty {
+      background: #fafafa;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-style: italic;
+      font-size: 0.75rem;
+    }
+    .modal-header {
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;
+    }
+    .modal-title {
+      font-size: 1rem; font-weight: 700; line-height: 1.4; color: var(--primary);
+    }
+    .modal-close {
+      background: none; border: none; cursor: pointer;
+      color: var(--muted); font-size: 1.3rem; line-height: 1;
+      padding: 2px 6px; border-radius: 6px;
+      transition: background 0.15s;
+      flex-shrink: 0;
+    }
+    .modal-close:hover { background: var(--bg); }
+
+    @media (max-width: 600px) {
+      header, .controls, main { padding-left: 16px; padding-right: 16px; }
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>Digital Strategy Action Plan</h1>
+    <p id="headerSubtitle">SP Energy Networks · December 2025</p>
+  </div>
+  <div style="display:flex;flex-direction:column;align-items:flex-end;gap:10px;">
+    <div class="dataset-toggle">
+      <button class="ds-btn" id="dsBtnJun" onclick="switchDataset('jun2025')">Jun 2025</button>
+      <button class="ds-btn active" id="dsBtnDec" onclick="switchDataset('dec2025')">Dec 2025</button>
+    </div>
+    <div class="stats-bar" id="statsBar"></div>
+  </div>
+</header>
+
+<div class="controls">
+  <div class="search-wrap">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    <input type="search" id="searchBox" placeholder="Search objectives, actions, updates…" />
+  </div>
+  <select id="sectionFilter"><option value="">All Sections</option></select>
+  <select id="themeFilter"><option value="">All Themes</option></select>
+  <select id="statusFilter"><option value="">All Statuses</option></select>
+  <span class="count-label" id="countLabel"></span>
+  <div class="view-toggle">
+    <button class="view-btn active" id="btnOverview" onclick="switchView('overview')">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+      Overview
+    </button>
+    <button class="view-btn" id="btnTimeline" onclick="switchView('timeline')">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="3" y1="12" x2="21" y2="12"/><polyline points="8 8 3 12 8 16"/><polyline points="16 8 21 12 16 16"/></svg>
+      Timeline
+    </button>
+  </div>
+</div>
+
+<main id="main"></main>
+<div id="timelineView" class="hidden"></div>
+
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal" id="modalContent"></div>
+</div>
+
+<script>
+const RAW = `section,service_improvement_objective,digital_strategy_theme,stakeholder_groups_engaged,actions,target_completion_date,status,measure,update
+2.1,Provide on-site quotes for first time service alterations to customers,Automate,Customers; Charity partners/NGOs; Digitally excluded,Hold feedback sessions to focus on improvements; Assess feasibility and affordability; Develop engagement and trial plan,March 2026,Ongoing,Percentage of first-time service alterations with on-site quote; Reduced site visits at delivery,Business plan developed; Assessing stakeholder feedback and undertaking cost benefit analysis; Update on next steps due June 2026
+2.1,Review communication channels to ensure they are accessible to all customers,Automate,Customers; Internal customers,Automated voice journey,November 2025,Complete,Improved CSAT score,Functionality delivered allowing automated fault journey updates to customers with a landline
+2.1,Review communication channels to ensure they are accessible to all customers,Automate,Customers; Internal customers,Service faults customer journey,November 2025,Complete,Improved CSAT score,Functionality tested and signed off against proposed design; aligns with existing customer journey for HV faults
+2.1,Review communication channels to ensure they are accessible to all customers,Automate,Customers; Internal customers,Medically dependent,November 2025,Complete,Improved CSAT score,Interactive voice response in Storm can handle medically dependent vulnerability routing; tailored messages can target impacted customers
+3.1,Provide low carbon/energy saving advice to customers,Automate,Customers; Supply chain; Charity partners/NGOs,Merge microsite and add new features including Homewise tool calculator – design and test,July 2025,Complete,Improved CSAT score; Number of customers accessing site,Microsites merged into one website hosting energy saving and low carbon information plus Homewise tool
+3.1,Provide low carbon/energy saving advice to customers,Automate,Customers; Supply chain; Charity partners/NGOs,Ongoing development including videos and new initiatives,March 2026,Ongoing,Improved CSAT score; Number of customers accessing site,Continuous development including energy saving and low carbon modules
+3.1,Use power outage alerts in combination with smart meter data to check effect on vulnerable customers,Automate,Customers; Supply chain; Internal customers,Scope required work to integrate outage information with smart meter voltage data and bring forward proposal,July 2026,Ongoing,Improved speed of notification of vulnerable customers affected,Completed design for flowing smart meter data into data platforms; delivery project agreed and underway
+3.1,Automate data sharing with water suppliers,Automate,Internal customers,Replace manual data sharing between DNOs and water companies with fully automated process mirroring supplier data flow process,January 2026,Ongoing,Improved CSAT score,Engaged with ESG Global and Electralink to test data; industry delays due to unresolved water company contracts
+4.1,Detect and repair network damage more quickly to improve customer service and safety,Innovate,"Customers; Supply chain; Regional, social, economic and environmental stakeholders",Rollout LV PRESense 'fault radar' to 95% of customers by end of RIIO-ED2,March 2028,Ongoing,Improved CSAT; Reduction in customer interruptions and customer minutes lost,LV PRESense programme completed ahead of target
+4.1,Detect and repair network damage more quickly to improve customer service and safety,Innovate,"Customers; Supply chain; Regional, social, economic and environmental stakeholders","Install LineSIGHT sensors at 900 sites on 3,500 circuits by end of RIIO-ED2",March 2028,Ongoing,Improved CSAT; Reduction in customer interruptions and customer minutes lost,69.7% of LineSIGHT sensors installed halfway through ED2 period
+4.1,Upgrade geographical information system (GIS) to improve customer service and safety,Automate,All,Replace legacy applications with one GIS to improve user experience and reduce application complexity,September 2026,Ongoing,GIS implementation; Data flows available to systems using geospatial information,Project in full swing with dedicated project team
+4.1,Upgrade geographical information system (GIS) to improve customer service and safety,Automate,All,Develop modern user interfaces and better data model aligned to industry standards,September 2026,Ongoing,GIS implementation; Data flows available to systems using geospatial information,Modernisation work ongoing
+4.1,Allow authorised stakeholders to view outage data alongside data from other DNOs for a national picture of outages,Automate,"Digital futures advisory panel; Political, regulatory and public sector",Secure system setup and align with upcoming API,July 2026,Ongoing,Authorised users able to access SP ENW outage data alongside national picture,Phase 1 completed Feb 2024; Phase 2 completed Jan 2025; Phase 3 planning ongoing
+4.1,Implement cyber standards across IT services to protect critical national infrastructure,Protect,"Political, regulatory and public sector; Customers",Migrate to ISO 27001:2022; Implement new cyber security management system policies; Deliver eCAF programme,December 2025,Ongoing,ISO 27001:2022 attained; eCAF programme delivered on time,eCAF implementation continuing with strategic frameworks for maturation and sustainability
+4.1,Regulate voltage on low voltage networks to reduce costs to customers,Innovate,"Customers; Digitally excluded; Regional, social, economic and environmental stakeholders; Charity partners/NGOs; Supply chain","Install 1,180 on-load tapchangers (OLTCs) by end of RIIO-ED2",December 2028,Ongoing,Equipment installed; Improved CSAT,Over 20% of installation programme achieved; on track for completion by end of 2028
+4.1,"Grid code change - GC0139 to improve data exchange and facilitate transition to a smart, flexible energy system",Automate,"Digital futures advisory panel; Political, regulatory and public sector",Increase scope and detail of planning data exchange between network operators and NESO,June 2026,Ongoing,Successful implementation of grid code change,SP ENW proposed modification; planning and design underway
+4.1,Implement Celsius+,Innovate,Digital futures advisory panel,Rollout Celsius technology to next tranche of substations,January 2028,New,Design completed; Software and infrastructure developed and integrated,Concluded scope and design of first rollout
+5.1,"Grow the market for BiTrader, our curtailment trading platform",Innovate,Customers,Complete build of BiTrader system to allow live trading,July 2026,On track,Trading activity on platform; Increase in overall capacity,Live trials started November 2025; full results mid-2026
+5.1,"Allow better sharing of asset information to other systems, especially external systems",Automate,"Political, regulatory and public sector; Supply chain; Regional, social, economic and environmental stakeholders",Create CIM format models for EHV network as required for LTDS,November 2025,Complete,Ofgem confirms compliance; Successful transfer of CIM compliant models,Comprehensive digital model completed; first CIM-compliant network profile published
+5.1,"Allow better sharing of asset information to other systems, especially external systems",Automate,"Political, regulatory and public sector; Supply chain; Regional, social, economic and environmental stakeholders",Create CIM format models for sub-transmission network as required by Grid Code modification,January 2027,Ongoing,Ofgem confirms compliance; Successful transfer of CIM compliant models,Sub-transmission CIM modelling ongoing
+5.1,Improve operational data stores to provide flexibility and scalability,Automate,"Political, regulatory and public sector; Supply chain; Legal and financial partners",Develop and expand operational data stores supporting internal and external uses,June 2026,On track,Reduction in operational data requests; Increase in availability of real/near-real-time data,Work underway to move to new scalable model; design progressing
+5.1,Provide more tailored communications to customers,Automate,Customers; Charity partners/NGOs; Digitally excluded,Launch data education hub,July 2025,Complete,Improved CSAT score; Improved DSO stakeholder panel score,Data hub pages enhanced; AI search and additional datasets added
+5.1,Provide more tailored communications to customers,Automate,Customers; Charity partners/NGOs; Digitally excluded,Further enhance educational content to simplify customer and stakeholder experience,July 2025,Complete,Improved CSAT score; Improved DSO stakeholder panel score,Tools continue evolving for personalised experiences
+5.1,Data sharing infrastructure,Automate,"Digital futures advisory panel; Political, regulatory and public sector",Implement data sharing infrastructure platform,September 2026,New,Data sharing platform live and in use,Consulting with NESO on requirements
+5.1,Implement CLASS Phase 3,Innovate,Digital futures advisory panel,Implement final phase of CLASS innovation project,March 2026,New,Successful implementation of CLASS Phase 3,Project started redesigning CLASS metering systems
+5.1,Implementation of Local Area Energy Planning+ (LAEP+),Innovate,"Political, regulatory and public sector; Digital futures advisory panel",Engage solution provider; Present to stakeholder community; Conclude design; Implement technology solution,April 2026,New,Successful implementation of LAEP+,Work begun engaging solution provider
+7.1,Increase operational efficiency for customers and improve driver safety,Automate,"Supply chain; Regional, social, economic and environmental stakeholders; Customers",Rollout telematics to fleet vehicles to improve driver behaviour,June 2025,Complete,Telematics rolled out across fleet; Driver incidents reduced,Hardware installed as BAU; scorecard app trial planned; baselining started August 2025
+7.1,Create a modern integration hub for providing open data and sharing data between business systems,Automate,Supply chain; Internal customers,Move integrations from current platform to new cloud-based platform,July 2026,Ongoing,Legacy integration platform decommissioned; workloads running via new cloud platform,API management enhancement project started spring 2025
+7.1,Digitalise work and asset management systems to improve customer service,Automate,Customers; Supply chain; Internal customers,Expand digital management of tooling,March 2026,Ongoing,Improved management of assets leading to better reliability and investment efficiency,Capturing data for hand arm vibration equipment portal
+7.1,Digitalise work and asset management systems to improve customer service,Automate,Customers; Supply chain; Internal customers,Optimise travel times of cyclical inspection work programmes,March 2026,Ongoing,Increased productivity for cyclical inspection work,Reprofiling inspections and maintenance programme
+7.1,Digitalise work and asset management systems to improve customer service,Automate,Customers; Supply chain; Internal customers,Digitalise requests for reinstatement permits and SWUK spoil risk assessments,October 2025,Complete,Timely provision of accurate contractor information,Information available via contractor portal; permits supported
+7.1,Digitalise work and asset management systems to improve customer service,Automate,Customers; Supply chain; Internal customers,Continue embedding Chime Locate to improve dispatch and restoration times,December 2025,Complete,Increased engagement with Locate,Hub has access to engineer location data in real time
+7.1,Create a new strategic platform for critical data to manage performance and optimise customer service for use with Power BI,Automate,"Customers; Supply chain; Political, regulatory and public sector",Complete population of remaining datasets into data lakehouse,September 2028,Ongoing,Performance metrics available; Percentage of datasets in strategic platform,"70% complete with asset, planning and procurement data included"
+7.1,Market-wide half hourly settlement (MHHS) programme ready,Automate,"Supply chain; Digital futures advisory panel; Political, regulatory and public sector","Design, develop, test and deploy systems supporting MHHS migration",September 2025,Complete,MHHS programme independently qualified,Implementation completed and qualified September 2025
+7.1,Market-wide half hourly settlement (MHHS) programme ready,Automate,"Supply chain; Digital futures advisory panel; Political, regulatory and public sector",Start of migration,October 2025,Complete,MHHS programme independently qualified,18-month industry migration phase started
+7.1,Market-wide half hourly settlement (MHHS) programme ready,Automate,"Supply chain; Digital futures advisory panel; Political, regulatory and public sector",Full industry go-live,March 2027,Ongoing,MHHS programme independently qualified,Industry migration ongoing
+7.1,Improve ongoing data governance processes to ensure secure data exchanges and support regulatory requirements,Automate,"Political, regulatory and public sector; Supply chain",Define and agree triage process for publication of open data,September 2025,Complete,Data quality and assurance; Turnaround of requests to open data portal,DDSG Triage Working Group updated triage playbook and standardised mitigation document
+7.1,Improve ongoing data governance processes to ensure secure data exchanges and support regulatory requirements,Automate,"Political, regulatory and public sector; Supply chain",Retrospectively apply new triage tool to published datasets,June 2026,Ongoing,Datasets updated on open data portal,Retrospective application work begun
+7.1,Offer assurance on internal processes and governance to allow suppliers to work within IT delivery frameworks,Protect,Supply chain,Ensure governance around third party suppliers,December 2025,Complete,Tools for supply chain management assurance launched,Assurance implemented to support IT delivery frameworks
+7.1,Replace wayleaves payment management system to ensure effective compensation for landowners,Automate,Legal and financial partners; Internal customers,Replace existing system with efficient platform and audit processes,December 2026,Ongoing,New payment management system online; Improved data accuracy; Links to GIS,Project started and moved into contracting stage
+7.1,Implement a data governance framework for reporting and analytics data,Innovate,Internal customers,Identify data domains and owners; Create reporting and cataloguing; Implement governance framework,December 2026,On track,Improved understanding and accessibility of business-critical data,Governance framework high level design complete`;
+
+// ── CSV parser (handles quoted fields with commas) ──────────────────────────
+function parseCSV(text) {
+  const lines = text.trim().split('\n');
+  const headers = splitCSVLine(lines[0]);
+  return lines.slice(1).map(line => {
+    const vals = splitCSVLine(line);
+    const obj = {};
+    headers.forEach((h, i) => obj[h.trim()] = (vals[i] || '').trim());
+    return obj;
+  });
+}
+
+function splitCSVLine(line) {
+  const result = [];
+  let cur = '', inQ = false;
+  for (let i = 0; i < line.length; i++) {
+    const c = line[i];
+    if (c === '"') { inQ = !inQ; }
+    else if (c === ',' && !inQ) { result.push(cur); cur = ''; }
+    else cur += c;
+  }
+  result.push(cur);
+  return result;
+}
+
+const RAW_DEC2025 = RAW;
+
+const RAW_JUN2025 = `section,service_improvement_objective,digital_strategy_theme,stakeholder_groups_engaged,actions,target_completion_date,status,measure,update
+3.1,Enhance communications to customers so they can prepare for planned supply interruptions (PSIs),Automate,Customers; Charity partners/NGOs; Digitally excluded,Add more detail to website on PSIs,August 2024,Complete,Improved CSAT score; Better feedback from stakeholder panels and customers affected by PSIs,"Enhanced webpages live with improved visuals, FAQs, navigation and LineSIGHT information"
+3.1,Enhance communications to customers so they can prepare for planned supply interruptions (PSIs),Automate,Customers; Charity partners/NGOs; Digitally excluded,Add start/finish times to communications,August 2024,Complete,Improved CSAT score; Better feedback from stakeholder panels and customers affected by PSIs,PSI start and end times now provided on customer communications
+3.1,Enhance communications to customers so they can prepare for planned supply interruptions (PSIs),Automate,Customers; Charity partners/NGOs; Digitally excluded,Update cards with reason for PSI,August 2024,Complete,Improved CSAT score; Better feedback from stakeholder panels and customers affected by PSIs,Reminder messages now sent six days and one day before PSI
+3.1,Enhance communications to customers so they can prepare for planned supply interruptions (PSIs),Automate,Customers; Charity partners/NGOs; Digitally excluded,Update customer communications to include link to electronic PSI,June 2025,Complete,Improved CSAT score; Better feedback from stakeholder panels and customers affected by PSIs,Electronic PSI link now live
+3.1,Provide proactive notifications of high voltage (HV) faults to customers,Automate,"Customers; Regional, social, economic and environmental stakeholders",Launch trial of SMS/email notification with operational data,September 2024,Complete,Percentage of SMS delivered for HV faults; Improved CSAT score,Customers contacted by SMS within 15 minutes of HV fault notification
+3.1,Provide on-site quotes for first time service alterations to customers,Automate,Customers; Charity partners/NGOs; Digitally excluded,Hold feedback sessions; assess feasibility and affordability; develop engagement and trial plan,March 2026,Ongoing,Percentage of first-time service alterations with on-site quote,Business case being developed for completion by August 2025
+3.1,Review communication channels to ensure they are accessible to all customers,Automate,Customers,New fault summary message,May 2024,Complete,Improved CSAT score,Fault summary message provides complete picture of outage status
+3.1,Review communication channels to ensure they are accessible to all customers,Automate,Customers,Enhance IVR,August 2024,Complete,Improved CSAT score,Enhanced IVR acknowledges multiple interruptions and supports repeat messages
+3.1,Review communication channels to ensure they are accessible to all customers,Automate,Customers,HV matching,December 2024,Complete,Improved CSAT score,HV matching functionality implemented
+3.1,Review communication channels to ensure they are accessible to all customers,Automate,Customers,IVR queue wait time,April 2025,Complete,Improved CSAT score,Queue wait time information allows callback choice
+3.1,Review communication channels to ensure they are accessible to all customers,Automate,Customers,Automated voice journey,October 2025,New,Improved CSAT score,Planned automated journey functionality
+3.1,Review communication channels to ensure they are accessible to all customers,Automate,Customers,Service faults customer journey,October 2025,New,Improved CSAT score,Planned service faults journey enhancement
+3.1,Review communication channels to ensure they are accessible to all customers,Automate,Customers,Medically dependent,October 2025,New,Improved CSAT score,Planned medically dependent routing capability
+4.1,Provide low carbon/energy saving advice to customers,Automate,Customers; Supply chain; Charity partners/NGOs,Launch microsites to help customers shape their energy future,December 2024,Complete,Improved CSAT score; Number of customers accessing site,Microsites launched with pathways into energy saving and low carbon advice
+4.1,Provide low carbon/energy saving advice to customers,Automate,Customers; Supply chain; Charity partners/NGOs,Merge sites and add Homewise tool calculator,July 2025,New,Improved CSAT score; Number of customers accessing site,Phase 2 planned to merge sites and add features
+4.1,Use power outage alerts with smart meter data to check effect on vulnerable customers,Automate,Charity partners/NGOs; Digitally excluded,Scope work to integrate outage information with smart meter voltage data,July 2026,New,Improved speed of notification of vulnerable customers affected,Proposal stage with customer teams and specialists developing design
+4.1,Automate data sharing with water suppliers,Automate,Internal customers,Replace manual data sharing with automated process,October 2025,Ongoing,Improved CSAT score,Awaiting water company contract review and testing
+5.1,Detect and repair network damage more quickly to improve customer service and safety,Innovate,"Customers; Supply chain; Regional, social, economic and environmental stakeholders",Rollout LV PRESense fault radar to 95% of customers,March 2028,Ongoing,Improved CSAT; Reduction in interruptions and customer minutes lost,LV PRESense completed ahead of target
+5.1,Detect and repair network damage more quickly to improve customer service and safety,Innovate,"Customers; Supply chain; Regional, social, economic and environmental stakeholders","Install LineSIGHT sensors at 900 sites on 3,500 circuits",March 2028,Ongoing,Improved CSAT; Reduction in interruptions and customer minutes lost,LineSIGHT programme on track for completion by March 2028
+5.1,Regulate voltage on low voltage networks to reduce costs to customers,Innovate,"Customers; Digitally excluded; Regional, social, economic and environmental stakeholders; Charity partners/NGOs; Supply chain","Install 1,180 on-load tapchangers (OLTCs)",December 2028,Ongoing,Equipment installed; Improved CSAT,360 OLTCs installed by June 2025
+5.1,Upgrade geographical information system (GIS) to improve customer service and safety,Automate,All,Replace legacy applications with one GIS,March 2026,Ongoing,GIS implementation; Data flows available to geospatial systems,Preparing for data migration to new model
+5.1,Upgrade geographical information system (GIS) to improve customer service and safety,Automate,All,Develop proof-of-concept,March 2026,Ongoing,GIS implementation; Data flows available to geospatial systems,Proof of concept development underway
+5.1,Implement cyber standards across IT services to protect critical national infrastructure,Protect,"Political, regulatory and public sector; Customers",Migrate to ISO 27001:2022; implement policies; deliver eCAF programme,December 2025,New,ISO 27001:2022 attained; Deliver eCAF programme on time,Migration complete and programme underway
+5.1,Allow authorised stakeholders to view outage data alongside data from other DNOs,Automate,"Political, regulatory and public sector",Contribute to ENA rollout and implement recommendations,December 2025,New,Authorised users able to access outage data nationally,Discussions ongoing with ENA regarding ownership
+6.1,Simplify process for capturing local authority development plans,Automate,"Political, regulatory and public sector; Supply chain","Share templates, hold council meetings, gather LAEP data",March 2025,Complete,Number of councils sharing data through exchange framework,Regular bilaterals with over 370 officers
+6.1,"Grow the market for BiTrader, our curtailment trading platform",Innovate,Supply chain; Customers,Complete BiTrader build for live trading,July 2026,On track,Trading activity; Increase in capacity,Simulation trials complete and preparing for live trials
+6.1,Allow better sharing of asset information to other systems,Automate,"Political, regulatory and public sector; Supply chain; Regional, social, economic and environmental stakeholders",Create CIM format models for EHV network,November 2025,Ongoing,Ofgem compliance; Successful transfer of CIM models,CIM model production progressing and EHV exchange trials underway
+6.1,Allow better sharing of asset information to other systems,Automate,"Political, regulatory and public sector; Supply chain; Regional, social, economic and environmental stakeholders",Create CIM format models for subtransmission network,January 2027,Ongoing,Ofgem compliance; Successful transfer of CIM models,Grid Code proposal and CIM profile development underway
+6.1,Improve map-based information in various formats to give customers clear view of assets,Automate,Customers; Digitally excluded; Charity partners/NGOs,Publish improved map datasets and specialised planning tools,May 2025,Complete,Interactive DFES pages and planning tools available,Additional datasets and automated transfers under development
+6.1,Utilise AI tooling to provide better datasets via open data portal,Innovate,All,Use AI tools for natural language search and custom visualisations,May 2025,Complete,Natural language AI search tools available,AI search features enabled and future enhancements planned
+6.1,Improve operational data stores to provide flexibility and scalability,Automate,"Political, regulatory and public sector; Supply chain; Legal and financial partners",Develop and expand operational data stores,June 2026,New,Reduction in operational data requests; Increased real-time data availability,Operational data store supporting wide range of use cases
+6.1,Provide more tailored communications to customers,Automate,Customers; Charity partners/NGOs; Digitally excluded,Launch data education hub,July 2025,Complete,Improved CSAT; Improved DSO stakeholder panel score,Data education hub launched
+6.1,Provide more tailored communications to customers,Automate,Customers; Charity partners/NGOs; Digitally excluded,Further enhance educational content,July 2025,Ongoing,Improved CSAT; Improved DSO stakeholder panel score,Additional content and stakeholder feedback incorporation ongoing
+8.1,Increase operational efficiency for customers and improve driver safety,Automate,"Supply chain; Regional, social, economic and environmental stakeholders; Customers",Rollout telematics to fleet vehicles,June 2025,On track,Telematics rolled out across fleet,81% of fleet complete
+8.1,Digitise work and asset management systems to improve customer service,Automate,Customers; Supply chain,Digitise process for management of tooling,September 2024,Complete,Improved management of assets,Electronic tool testing live in corporate asset register
+8.1,Digitise work and asset management systems to improve customer service,Automate,Customers; Supply chain,Improve information capture for key assets,Continuous – no end date,Ongoing,Improvements made to asset inspection process,Asset inspection process improvements ongoing
+8.1,Digitise work and asset management systems to improve customer service,Automate,Customers; Supply chain,Integrate OHL inspections into asset management systems,December 2024,Complete,OHL inspections in asset register complete,Rolled out as BAU
+8.1,Digitise work and asset management systems to improve customer service,Automate,Customers; Supply chain,Digitise process for requesting streetworks permits,December 2024,Complete,Faster reinstatement,Rolled out as BAU
+8.1,Digitise work and asset management systems to improve customer service,Automate,Customers; Supply chain,Expand digital management of tooling,March 2026,Ongoing,Improved management of assets,Data collation and cleansing underway
+8.1,Digitise work and asset management systems to improve customer service,Automate,Customers; Supply chain,Optimise travel times of cyclical inspection programmes,December 2025,Ongoing,Increased productivity for cyclical inspection work,Initial optimisations implemented
+8.1,Create a modern integration hub for providing open data and sharing data between systems,Automate,Supply chain,Move integrations to new cloud platform,July 2026,Ongoing,Legacy platform decommissioned; workloads on new cloud platform,Hub development underway
+8.1,Create a new strategic platform for critical data to manage performance and optimise customer service,Automate,"Customers; Supply chain; Political, regulatory and public sector",Build initial data lakehouse,January 2025,Complete,Performance metrics available; Percentage of datasets migrated,Customer and fault analysis complete
+8.1,Create a new strategic platform for critical data to manage performance and optimise customer service,Automate,"Customers; Supply chain; Political, regulatory and public sector",Complete population of remaining datasets,September 2028,Ongoing,Performance metrics available; Percentage of datasets migrated,Remaining migration underway
+8.1,Move to half hourly settlement to enable granular charging and better value,Automate,"Customers; Political, regulatory and public sector; Supply chain; Legal and financial partners","Design, develop, test and deploy systems for half hourly settlement",September 2025,Ongoing,Half hourly settlement process live; Improved granular billing,Tracking against Elexon programme plan
+8.1,Move to half hourly settlement to enable granular charging and better value,Automate,"Customers; Political, regulatory and public sector; Supply chain; Legal and financial partners",Start of migration,October 2025,Ongoing,Half hourly settlement process live,Migration preparation underway
+8.1,Move to half hourly settlement to enable granular charging and better value,Automate,"Customers; Political, regulatory and public sector; Supply chain; Legal and financial partners",Full industry go-live,March 2027,Ongoing,Half hourly settlement process live,Industry rollout ongoing
+8.1,Strengthen and expand the security operations centre (SOC),Protect,"Political, regulatory and public sector; Customers",Enhance 24/7 response and implement managed detection response,November 2025,New,Improved response rate to threats; Increased SOC availability,Additional SOC resources introduced
+8.1,Improve ongoing data governance processes to ensure secure data exchanges,Automate,"Political, regulatory and public sector; Supply chain",Define and agree triage process for publication of open data,September 2025,New,Data quality and assurance; Turnaround of open data requests,Triage process drafted and under governance review
+8.1,Offer assurance on internal processes and governance for suppliers,Protect,Supply chain,Produce cyber contractual schedule and deploy risk tooling,December 2025,New,Cyber tools for supply chain assurance launched,Additional assurance and auditing resources introduced
+8.1,Replace wayleaves payment management system,Automate,Legal and financial partners,Replace existing system with efficient platform,December 2026,New,New payment system online; Improved data accuracy; GIS links,Design progressing and integration review with Scottish Power ongoing`;
+
+const DATASETS = {
+  dec2025: { raw: RAW_DEC2025, label: 'SP Energy Networks · December 2025' },
+  jun2025: { raw: RAW_JUN2025, label: 'SP Energy Networks · June 2025' },
+};
+
+// Chronological order for history view (oldest → newest)
+const DS_ORDER = ['jun2025', 'dec2025'];
+const DS_LABELS = { jun2025: 'Jun 2025', dec2025: 'Dec 2025' };
+
+// Pre-parse all datasets so history lookup works regardless of active dataset
+const ALL_DATA = {};
+Object.keys(DATASETS).forEach(k => { ALL_DATA[k] = parseAndTag(DATASETS[k].raw, k); });
+
+let currentDataset = 'dec2025';
+let data = parseAndTag(RAW_DEC2025, 'dec2025');
+
+// ── Status helpers ──────────────────────────────────────────────────────────
+const STATUS_CLASS = {
+  'Complete':  'status-complete',
+  'Ongoing':   'status-ongoing',
+  'On track':  'status-on-track',
+  'New':       'status-new',
+};
+const STATUS_ICON = {
+  'Complete':  '✓',
+  'Ongoing':   '↻',
+  'On track':  '▶',
+  'New':       '★',
+};
+const THEME_CLASS = {
+  'Automate':  'theme-automate',
+  'Innovate':  'theme-innovate',
+  'Protect':   'theme-protect',
+};
+const THEME_ICON = {
+  'Automate':  '⚙',
+  'Innovate':  '💡',
+  'Protect':   '🛡',
+};
+
+const SECTION_LABELS = {
+  dec2025: {
+    '2.1': 'Customer Service',
+    '3.1': 'Low Carbon & Vulnerability',
+    '4.1': 'Network Innovation',
+    '5.1': 'Data & Digital Infrastructure',
+    '7.1': 'Operational Efficiency',
+  },
+  jun2025: {
+    '3.1': 'Customer & Communication Services',
+    '4.1': 'Low Carbon & Smart Technology',
+    '5.1': 'Network Innovation & Security',
+    '6.1': 'Data & Digital Infrastructure',
+    '8.1': 'Operational Efficiency & Governance',
+  },
+};
+
+function sectionLabel(sec) {
+  return (SECTION_LABELS[currentDataset] || {})[sec] || '';
+}
+
+// ── Unique ID generation ────────────────────────────────────────────────────────
+function makeId(dsKey, item) {
+  const slug = (item.section + '_' + item.actions)
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '')
+    .slice(0, 50);
+  return `${dsKey}::${slug}`;
+}
+
+function makeMatchKey(item) {
+  // Key on objective text only. Action wording drifts between snapshots;
+  // a non-New Dec 2025 action is guaranteed to have a Jun 2025 counterpart
+  // under the same objective.
+  return item.service_improvement_objective
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '')
+    .slice(0, 120);
+}
+
+function parseAndTag(raw, dsKey) {
+  const rows = parseCSV(raw);
+  rows.forEach(r => {
+    r._id = makeId(dsKey, r);
+    r._matchKey = makeMatchKey(r);
+  });
+  return rows;
+}
+
+
+// ── Build filter dropdowns ──────────────────────────────────────────────────
+function rebuildFilters() {
+  const sectionSel = document.getElementById('sectionFilter');
+  const themeSel   = document.getElementById('themeFilter');
+  const statusSel  = document.getElementById('statusFilter');
+
+  sectionSel.innerHTML = '<option value="">All Sections</option>';
+  themeSel.innerHTML   = '<option value="">All Themes</option>';
+  statusSel.innerHTML  = '<option value="">All Statuses</option>';
+
+  [...new Set(data.map(d => d.section))].sort().forEach(v => {
+    const o = document.createElement('option');
+    o.value = v;
+    o.textContent = sectionLabel(v) ? `${v} – ${sectionLabel(v)}` : v;
+    sectionSel.appendChild(o);
+  });
+  [...new Set(data.map(d => d.digital_strategy_theme))].sort().forEach(v => {
+    const o = document.createElement('option'); o.value = v; o.textContent = v;
+    themeSel.appendChild(o);
+  });
+  [...new Set(data.map(d => d.status))].sort().forEach(v => {
+    const o = document.createElement('option'); o.value = v; o.textContent = v;
+    statusSel.appendChild(o);
+  });
+}
+
+// ── Stats bar ──────────────────────────────────────────────────────────────
+function updateStats() {
+  const total    = data.length;
+  const complete = data.filter(d => d.status === 'Complete').length;
+  const ongoing  = data.filter(d => d.status === 'Ongoing').length;
+  const ontrack  = data.filter(d => d.status === 'On track').length;
+  const newItems = data.filter(d => d.status === 'New').length;
+  document.getElementById('statsBar').innerHTML = `
+    <div class="stat-chip"><strong>${total}</strong> Actions</div>
+    <div class="stat-chip"><strong>${complete}</strong> Complete</div>
+    <div class="stat-chip"><strong>${ongoing}</strong> Ongoing</div>
+    <div class="stat-chip"><strong>${ontrack}</strong> On Track</div>
+    <div class="stat-chip"><strong>${newItems}</strong> New</div>
+  `;
+}
+
+// ── Dataset switching ─────────────────────────────────────────────────────
+function switchDataset(id) {
+  currentDataset = id;
+  data = parseAndTag(DATASETS[id].raw, id);
+  document.getElementById('headerSubtitle').textContent = DATASETS[id].label;
+  document.getElementById('dsBtnJun').classList.toggle('active', id === 'jun2025');
+  document.getElementById('dsBtnDec').classList.toggle('active', id === 'dec2025');
+  rebuildFilters();
+  updateStats();
+  document.getElementById('searchBox').value = '';
+  applyFilters();
+}
+
+rebuildFilters();
+updateStats();
+
+// ── Render ─────────────────────────────────────────────────────────────────
+function render(filtered) {
+  const main = document.getElementById('main');
+  main.innerHTML = '';
+
+  // Group by section
+  const sections = [...new Set(filtered.map(d => d.section))].sort();
+
+  if (filtered.length === 0) {
+    main.innerHTML = `
+      <div class="no-results">
+        <svg width="40" height="40" fill="none" viewBox="0 0 24 24" stroke="#94a3b8" stroke-width="1.5">
+          <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+        <p>No actions match your filters.</p>
+      </div>`;
+    return;
+  }
+
+  // Assign a hue to each unique objective in this filtered set
+  const PALETTE_HUES = [210, 160, 35, 280, 10, 185, 320, 60, 240, 130, 350, 90];
+  const objList = [...new Set(filtered.map(d => d.service_improvement_objective))];
+  const objHue = {};
+  objList.forEach((obj, i) => { objHue[obj] = PALETTE_HUES[i % PALETTE_HUES.length]; });
+
+  sections.forEach(sec => {
+    const items = filtered.filter(d => d.section === sec);
+    const label = sectionLabel(sec);
+    const group = document.createElement('div');
+    group.className = 'section-group';
+    group.innerHTML = `
+      <div class="section-header">
+        <span class="section-pill">§ ${sec}</span>
+        <span class="section-title">${label}</span>
+      </div>
+      <div class="grid" id="grid-${sec.replace('.', '-')}"></div>`;
+    main.appendChild(group);
+
+    const grid = group.querySelector('.grid');
+    items.forEach(item => {
+      const statusCls = STATUS_CLASS[item.status] || 'status-ongoing';
+      const themeCls  = THEME_CLASS[item.digital_strategy_theme] || '';
+      const statusIcon = STATUS_ICON[item.status] || '';
+      const themeIcon  = THEME_ICON[item.digital_strategy_theme] || '';
+
+      const hue = objHue[item.service_improvement_objective] ?? 210;
+      const barColor = `hsl(${hue},65%,45%)`;
+      const bgColor  = `hsl(${hue},60%,91%)`;
+
+      const card = document.createElement('div');
+      card.className = 'card';
+      card.style.background = '';
+      card.addEventListener('click', () => openModal(item));
+      card.innerHTML = `
+        <div style="font-size:0.72rem;color:var(--muted);margin-bottom:4px;padding:4px 8px;background:${bgColor};border-radius:5px;">${item.service_improvement_objective}</div>
+        <div class="card-top">
+          <div class="card-objective">${item.actions}</div>
+        </div>
+        <div class="badges">
+          <span class="badge ${statusCls}">${statusIcon} ${item.status}</span>
+          <span class="badge ${themeCls}">${themeIcon} ${item.digital_strategy_theme}</span>
+        </div>
+        <hr class="card-divider"/>
+        <div class="card-row">
+          <span class="card-label">Target date</span>
+          <span class="card-value">${item.target_completion_date}</span>
+        </div>
+        <div class="card-row">
+          <span class="card-label">Measure</span>
+          <span class="card-value">${item.measure}</span>
+        </div>
+        <div class="card-row">
+          <span class="card-label">Stakeholders</span>
+          <span class="card-value">${item.stakeholder_groups_engaged}</span>
+        </div>
+        <div class="card-row">
+          <span class="card-label">Latest update</span>
+          <span class="card-value">${item.update}</span>
+        </div>
+      `;
+      grid.appendChild(card);
+    });
+  });
+
+  document.getElementById('countLabel').textContent =
+    `Showing ${filtered.length} of ${data.length} actions`;
+}
+
+// ── Modal ───────────────────────────────────────────────────────────────
+// ── Jaccard token similarity helpers ──────────────────────────────────────────
+function tokenSet(s) {
+  return new Set(s.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim().split(/\s+/));
+}
+function jaccard(a, b) {
+  const ta = tokenSet(a), tb = tokenSet(b);
+  let inter = 0;
+  ta.forEach(t => { if (tb.has(t)) inter++; });
+  const union = ta.size + tb.size - inter;
+  return union === 0 ? 0 : inter / union;
+}
+
+// Greedy bipartite match: returns array of { older, newer } pairs (either may be null)
+function matchActions(olderItems, newerItems, threshold = 0.3) {
+  const used = new Set();
+  const pairs = [];
+
+  olderItems.forEach(old => {
+    let bestScore = threshold - 0.001, bestIdx = -1;
+    newerItems.forEach((nw, i) => {
+      if (used.has(i)) return;
+      const s = jaccard(old.actions, nw.actions);
+      if (s > bestScore) { bestScore = s; bestIdx = i; }
+    });
+    if (bestIdx >= 0) {
+      used.add(bestIdx);
+      pairs.push({ older: old, newer: newerItems[bestIdx] });
+    } else {
+      pairs.push({ older: old, newer: null });
+    }
+  });
+
+  // Any newer items not matched
+  newerItems.forEach((nw, i) => {
+    if (!used.has(i)) pairs.push({ older: null, newer: nw });
+  });
+
+  return pairs;
+}
+
+function buildHistoryGrid(snapshotGroups, mc) {
+  const nSnaps = snapshotGroups.length;
+
+  // Build matched rows. For 2 snapshots use Jaccard; for 1 just list items.
+  let rows;
+  if (nSnaps === 1) {
+    rows = snapshotGroups[0].items.map(item => ({ cells: [item] }));
+  } else {
+    // For now handle 2-snapshot case (oldest=0, newest=last)
+    const older = snapshotGroups[0].items;
+    const newer = snapshotGroups[nSnaps - 1].items;
+    const pairs = matchActions(older, newer);
+    rows = pairs.map(p => ({ cells: [p.older, p.newer] }));
+  }
+
+  const grid = document.createElement('div');
+  grid.className = 'history-grid';
+  grid.style.gridTemplateColumns = `minmax(180px,1.2fr) repeat(${nSnaps}, minmax(200px,1fr))`;
+
+  // Header
+  const h0 = document.createElement('div');
+  h0.className = 'history-grid-header';
+  h0.textContent = 'Action';
+  grid.appendChild(h0);
+  snapshotGroups.forEach(({ dsKey }, i) => {
+    const h = document.createElement('div');
+    h.className = 'history-grid-header';
+    h.textContent = DS_LABELS[dsKey] + (i === nSnaps - 1 ? ' · Latest' : '');
+    grid.appendChild(h);
+  });
+
+  // Data rows
+  rows.forEach(({ cells }) => {
+    // Action label: prefer newest non-null item
+    const labelItem = [...cells].reverse().find(c => c != null);
+    const labelCell = document.createElement('div');
+    labelCell.className = 'history-action-label';
+    labelCell.textContent = labelItem ? labelItem.actions : '';
+    grid.appendChild(labelCell);
+
+    cells.forEach((item, i) => {
+      const isNewest = i === cells.length - 1;
+      const cell = document.createElement('div');
+      cell.className = 'history-snapshot-cell' +
+        (isNewest ? ' hs-newest' : '') +
+        (!item ? ' hs-empty' : '');
+
+      if (item) {
+        const statusCls = STATUS_CLASS[item.status] || 'status-ongoing';
+        const themeCls  = THEME_CLASS[item.digital_strategy_theme] || '';
+        const statusIcon = STATUS_ICON[item.status] || '';
+        const themeIcon  = THEME_ICON[item.digital_strategy_theme] || '';
+        const badges = document.createElement('div');
+        badges.className = 'badges';
+        badges.innerHTML = `<span class="badge ${statusCls}">${statusIcon} ${item.status}</span>
+          <span class="badge ${themeCls}">${themeIcon} ${item.digital_strategy_theme}</span>`;
+        cell.appendChild(badges);
+        if (item.actions !== labelItem.actions) {
+          // Show action text when it differs from the label
+          const ar = document.createElement('div');
+          ar.className = 'card-row';
+          ar.innerHTML = `<span class="card-label">Action</span><span class="card-value">${item.actions}</span>`;
+          cell.appendChild(ar);
+        }
+        [['Target date', item.target_completion_date],
+         ['Update', item.update]].forEach(([lbl, val]) => {
+          const row = document.createElement('div');
+          row.className = 'card-row';
+          row.innerHTML = `<span class="card-label">${lbl}</span><span class="card-value">${val}</span>`;
+          cell.appendChild(row);
+        });
+      } else {
+        cell.textContent = 'Not present in this snapshot';
+      }
+      grid.appendChild(cell);
+    });
+  });
+
+  mc.appendChild(grid);
+}
+
+function openModal(item) {
+  const matchKey = item._matchKey;
+
+  // Group all matching records by dataset (snapshot), in chronological order
+  const snapshotGroups = [];
+  DS_ORDER.forEach(dsKey => {
+    const matches = ALL_DATA[dsKey].filter(r => r._matchKey === matchKey);
+    if (matches.length > 0) snapshotGroups.push({ items: matches, dsKey });
+  });
+
+  const mc = document.getElementById('modalContent');
+  mc.innerHTML = '';
+
+  // Header
+  const hdr = document.createElement('div');
+  hdr.className = 'modal-header';
+  hdr.innerHTML = `
+    <div class="modal-title">${item.service_improvement_objective}</div>
+    <button class="modal-close" onclick="closeModal()" aria-label="Close">&times;</button>
+  `;
+  mc.appendChild(hdr);
+
+  const lbl = document.createElement('div');
+  lbl.className = 'modal-history-label';
+  lbl.textContent = snapshotGroups.length > 1
+    ? `History across ${snapshotGroups.length} snapshots — actions aligned by row`
+    : 'Single snapshot';
+  mc.appendChild(lbl);
+
+  buildHistoryGrid(snapshotGroups, mc);
+
+  document.getElementById('modalOverlay').classList.add('open');
+}
+
+function closeModal(e) {
+  if (e && e.target !== document.getElementById('modalOverlay')) return;
+  document.getElementById('modalOverlay').classList.remove('open');
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') document.getElementById('modalOverlay').classList.remove('open');
+});
+
+// ── Filter logic ───────────────────────────────────────────────────────────
+function getFiltered() {
+  const q   = document.getElementById('searchBox').value.toLowerCase();
+  const sec = document.getElementById('sectionFilter').value;
+  const thm = document.getElementById('themeFilter').value;
+  const sts = document.getElementById('statusFilter').value;
+  return data.filter(d => {
+    if (sec && d.section !== sec) return false;
+    if (thm && d.digital_strategy_theme !== thm) return false;
+    if (sts && d.status !== sts) return false;
+    if (q) {
+      const blob = [d.service_improvement_objective, d.actions, d.update,
+                    d.measure, d.stakeholder_groups_engaged].join(' ').toLowerCase();
+      if (!blob.includes(q)) return false;
+    }
+    return true;
+  });
+}
+
+function applyFilters() {
+  const filtered = getFiltered();
+  if (currentView === 'overview') render(filtered);
+  else renderTimeline(filtered);
+}
+
+// ── Timeline ───────────────────────────────────────────────────────────────
+const MONTH_ORDER = ['January','February','March','April','May','June',
+                     'July','August','September','October','November','December'];
+
+function parseDate(str) {
+  if (!str) return null;
+  const parts = str.trim().split(' ');
+  if (parts.length === 2) {
+    const m = MONTH_ORDER.indexOf(parts[0]);
+    const y = parseInt(parts[1]);
+    if (m >= 0 && !isNaN(y)) return { year: y, month: m };
+  }
+  return null;
+}
+
+function renderTimeline(filtered) {
+  const el = document.getElementById('timelineView');
+  el.innerHTML = '';
+
+  if (filtered.length === 0) {
+    el.innerHTML = `<div class="no-results"><p>No actions match your filters.</p></div>`;
+    document.getElementById('countLabel').textContent = `Showing 0 of ${data.length} actions`;
+    return;
+  }
+
+  // Collect all dates and build column list
+  const dated = filtered.map(d => ({ ...d, parsed: parseDate(d.target_completion_date) }));
+  const minYear = Math.min(...dated.filter(d=>d.parsed).map(d=>d.parsed.year));
+  const maxYear = Math.max(...dated.filter(d=>d.parsed).map(d=>d.parsed.year));
+  const today = new Date();
+  const todayYear = today.getFullYear();
+  const todayMonth = today.getMonth();
+
+  // Build columns: one per quarter
+  const cols = [];
+  for (let y = minYear; y <= maxYear; y++) {
+    for (let q = 0; q < 4; q++) {
+      cols.push({ year: y, q, label: `Q${q+1} ${y}`, months: [q*3, q*3+1, q*3+2] });
+    }
+  }
+
+  // Group rows by section
+  const sections = [...new Set(filtered.map(d => d.section))].sort();
+
+  const colW = 120;
+  const labelW = 170;
+
+  // Build table
+  const table = document.createElement('table');
+  table.className = 'tl-table';
+
+  // Colgroup
+  const cg = document.createElement('colgroup');
+  const clabel = document.createElement('col');
+  clabel.style.width = labelW + 'px';
+  cg.appendChild(clabel);
+  cols.forEach(() => {
+    const c = document.createElement('col');
+    c.style.width = colW + 'px';
+    cg.appendChild(c);
+  });
+  table.appendChild(cg);
+
+  // Header row
+  const thead = document.createElement('thead');
+  const hrow = document.createElement('tr');
+  const th0 = document.createElement('th');
+  th0.textContent = 'Objective / Action';
+  th0.style.position = 'sticky'; th0.style.left = '0'; th0.style.zIndex = '3';
+  hrow.appendChild(th0);
+  cols.forEach(col => {
+    const isToday = col.months.includes(todayMonth) && col.year === todayYear;
+    const th = document.createElement('th');
+    th.textContent = col.label;
+    if (isToday) th.style.background = '#0057a8';
+    hrow.appendChild(th);
+  });
+  thead.appendChild(hrow);
+  table.appendChild(thead);
+
+  const tbody = document.createElement('tbody');
+
+  sections.forEach(sec => {
+    // Section divider row
+    const srow = document.createElement('tr');
+    srow.className = 'tl-section-row';
+    const stitle = document.createElement('td');
+    stitle.colSpan = cols.length + 1;
+    stitle.textContent = `§ ${sec}  –  ${sectionLabel(sec)}`;
+    srow.appendChild(stitle);
+    tbody.appendChild(srow);
+
+    // Group items by objective
+    const secItems = dated.filter(d => d.section === sec);
+    const objectives = [...new Map(secItems.map(d => [d.service_improvement_objective, d])).keys()];
+
+    objectives.forEach(obj => {
+      const objItems = secItems.filter(d => d.service_improvement_objective === obj);
+      const tr = document.createElement('tr');
+
+      // Row label = objective text
+      const td0 = document.createElement('td');
+      td0.className = 'row-label';
+      td0.textContent = obj;
+      tr.appendChild(td0);
+
+      // One cell per quarter — may contain multiple action chips
+      cols.forEach(col => {
+        const isToday = col.months.includes(todayMonth) && col.year === todayYear;
+        const td = document.createElement('td');
+        td.className = 'tl-cell' + (isToday ? ' tl-today' : '');
+
+        objItems.forEach(item => {
+          if (item.parsed && item.parsed.year === col.year && col.months.includes(item.parsed.month)) {
+            const statusCls = STATUS_CLASS[item.status] || 'status-ongoing';
+            const chip = document.createElement('div');
+            chip.className = `tl-chip ${statusCls}`;
+            chip.style.cursor = 'pointer';
+            // Show action text, not status text
+            const label = item.actions.length > 55 ? item.actions.slice(0, 52) + '…' : item.actions;
+            chip.textContent = label;
+            chip.title = item.actions;
+            chip.addEventListener('click', () => openModal(item));
+            td.appendChild(chip);
+          }
+        });
+        tr.appendChild(td);
+      });
+      tbody.appendChild(tr);
+    });
+  });
+
+  table.appendChild(tbody);
+
+  const scroll = document.createElement('div');
+  scroll.className = 'tl-scroll';
+  scroll.appendChild(table);
+  el.appendChild(scroll);
+
+  document.getElementById('countLabel').textContent =
+    `Showing ${filtered.length} of ${data.length} actions`;
+
+  // Scroll to today
+  const todayIdx = cols.findIndex(c => c.months.includes(todayMonth) && c.year === todayYear);
+  if (todayIdx >= 0) {
+    setTimeout(() => {
+      scroll.scrollLeft = Math.max(0, todayIdx * colW + labelW - scroll.clientWidth / 2);
+    }, 50);
+  }
+}
+
+// ── View switching ─────────────────────────────────────────────────────────
+let currentView = 'overview';
+
+function switchView(v) {
+  currentView = v;
+  document.getElementById('main').classList.toggle('hidden', v !== 'overview');
+  document.getElementById('timelineView').classList.toggle('hidden', v !== 'timeline');
+  document.getElementById('btnOverview').classList.toggle('active', v === 'overview');
+  document.getElementById('btnTimeline').classList.toggle('active', v === 'timeline');
+  applyFilters();
+}
+
+document.getElementById('searchBox').addEventListener('input', applyFilters);
+document.getElementById('sectionFilter').addEventListener('change', applyFilters);
+document.getElementById('themeFilter').addEventListener('change', applyFilters);
+document.getElementById('statusFilter').addEventListener('change', applyFilters);
+
+// Initial render
+applyFilters();
+</script>
+</body>
+</html>
